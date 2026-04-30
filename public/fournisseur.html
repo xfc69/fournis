@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fournisseur Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page page-narrow">
+    <nav class="breadcrumbs">
+      <a href="/">← Back</a>
+      <span>/</span>
+      <span>Dashboard</span>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-brand">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <div>
+          <h1>Fournisseur Dashboard</h1>
+          <p class="hero-lede">Update your listing shown in the public directory.</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn ghost" href="/">Public directory</a>
+        <button id="logoutBtn" class="btn ghost">Logout</button>
+      </div>
+    </header>
+
+    <main class="panel">
+      <div class="panel-titlebar">
+        <h2>Profile</h2>
+        <p>Changes are visible publicly after saving.</p>
+      </div>
+
+      <form id="profileForm" class="stack spaced">
+        <div class="grid-2">
+          <label>Name <input id="name" placeholder="Business name" required></label>
+          <label>Phone <input id="phone" placeholder="+216..."></label>
+        </div>
+        <div class="grid-2">
+          <label>Category <input id="category" placeholder="e.g. electricien"></label>
+          <label>City <input id="city" placeholder="e.g. Sousse"></label>
+        </div>
+        <div class="grid-2">
+          <label>Latitude <input id="lat" type="number" step="0.000001" placeholder="36.80"></label>
+          <label>Longitude <input id="lng" type="number" step="0.000001" placeholder="10.18"></label>
+        </div>
+        <label>Description <textarea id="description" placeholder="What do you do? Any specialties?"></textarea></label>
+        <div class="form-actions">
+          <button type="submit">Save profile</button>
+          <a class="btn ghost" href="/">Back</a>
+        </div>
+      </form>
+      <div id="message" class="toast success" hidden></div>
+      <div id="error" class="toast error" hidden></div>
+    </main>
+  </div>
+  <script src="js/core/api.js"></script>
+  <script src="js/core/session.js"></script>
+  <script src="js/pages/fournisseur.js"></script>
+</body>
+</html>

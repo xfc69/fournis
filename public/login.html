@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page page-tight">
+    <nav class="breadcrumbs">
+      <a href="/">← Back</a>
+      <span>/</span>
+      <span>Login</span>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-brand">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <div>
+          <h1>Fournisseur Login</h1>
+          <p class="hero-lede">Only invited fournisseurs can create an account and manage their profile.</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn ghost" href="/">Public directory</a>
+      </div>
+    </header>
+
+    <main class="panel">
+      <form id="loginForm" class="stack">
+        <label>Email <input type="email" id="email" placeholder="name@example.com" required></label>
+        <label>Password <input type="password" id="password" placeholder="Your password" required></label>
+        <div class="form-actions">
+          <button type="submit">Login</button>
+          <a class="btn ghost" href="/">Cancel</a>
+        </div>
+      </form>
+      <div id="message" class="toast success" hidden></div>
+      <div id="error" class="toast error" hidden></div>
+    </main>
+  </div>
+  <script src="js/core/api.js"></script>
+  <script src="js/core/session.js"></script>
+  <script src="js/pages/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fournisseur Connect</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+</head>
+<body class="page-home">
+  <header class="hero">
+    <div class="hero-brand">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Fournisseur Connect</h1>
+        <p class="hero-lede">Find trusted suppliers by name, city, view them on the map and get in touch in one click.</p>
+      </div>
+    </div>
+    <nav class="nav-actions">
+      <a class="btn ghost" href="/login.html">Fournisseur login</a>
+      <a class="btn btn-accent" href="/admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main class="main-grid">
+    <section class="panel panel-search">
+      <div class="panel-head">
+        <h2>Search</h2>
+        <p class="panel-sub">Filter or type to search across name, city, category, and description.</p>
+      </div>
+
+      <label class="search-field" for="searchInput">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </span>
+        <input type="search" id="searchInput" placeholder="Search by name, city, trade, or keywords…" autocomplete="off" spellcheck="false">
+        <button type="button" id="clearSearch" class="search-clear" hidden aria-label="Clear search">×</button>
+      </label>
+
+      <div class="filter-row">
+        <div class="filter-group">
+          <label class="sr-only" for="category">Category</label>
+          <select id="category">
+            <option value="">All categories</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="sr-only" for="city">City</label>
+          <select id="city">
+            <option value="">All cities</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="sr-only" for="sort">Sort</label>
+          <select id="sort">
+            <option value="name">Sort: name (A→Z)</option>
+            <option value="city">Sort: city</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results-toolbar">
+        <p id="resultMeta" class="result-meta" aria-live="polite"></p>
+        <button type="button" id="resetFilters" class="btn-inline">Reset filters</button>
+      </div>
+
+      <div id="resultsLoading" class="results-loading" hidden>
+        <span class="spinner"></span>
+        <span>Loading suppliers…</span>
+      </div>
+
+      <div id="results" class="results" role="list"></div>
+    </section>
+
+    <section class="panel panel-map">
+      <div class="panel-head panel-head-inline">
+        <h2>Map</h2>
+        <button type="button" id="recenterBtn" class="btn-inline small">Fit to results</button>
+      </div>
+      <div id="map"></div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="js/pages/home.js"></script>
+</body>
+</html>

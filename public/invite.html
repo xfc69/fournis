@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activate Invite</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page page-narrow">
+    <nav class="breadcrumbs">
+      <a href="/">← Back</a>
+      <span>/</span>
+      <span>Invite</span>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-brand">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <div>
+          <h1>Activate your fournisseur account</h1>
+          <p class="hero-lede">Finish setup so you can login and update your listing.</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn ghost" href="/">Public directory</a>
+      </div>
+    </header>
+
+    <main class="panel">
+      <div id="inviteInfo" class="callout">Checking invite…</div>
+      <form id="activateForm" class="stack spaced">
+        <div class="grid-2">
+          <label>Name <input id="name" placeholder="Business name" required></label>
+          <label>Password <input id="password" type="password" placeholder="Create a password" required></label>
+        </div>
+
+        <div class="grid-3">
+          <label>Category <input id="category" placeholder="e.g. plombier"></label>
+          <label>City <input id="city" placeholder="e.g. Tunis"></label>
+          <label>Phone <input id="phone" placeholder="+216..."></label>
+        </div>
+
+        <div class="grid-2">
+          <label>Latitude <input id="lat" type="number" step="0.000001" placeholder="36.80"></label>
+          <label>Longitude <input id="lng" type="number" step="0.000001" placeholder="10.18"></label>
+        </div>
+
+        <label>Description <textarea id="description" placeholder="A short description of your services"></textarea></label>
+        <div class="form-actions">
+          <button type="submit">Activate account</button>
+          <a class="btn ghost" href="/">Cancel</a>
+        </div>
+      </form>
+      <div id="message" class="toast success" hidden></div>
+      <div id="error" class="toast error" hidden></div>
+    </main>
+  </div>
+  <script src="js/core/api.js"></script>
+  <script src="js/pages/invite.js"></script>
+</body>
+</html>

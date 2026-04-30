@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <nav class="breadcrumbs">
+      <a href="/">← Back</a>
+      <span>/</span>
+      <span>Admin</span>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-brand">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <div>
+          <h1>Admin Panel</h1>
+          <p class="hero-lede">Create invite links and manage fournisseur data.</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn ghost" href="/">Public directory</a>
+        <button id="logoutBtn" class="btn ghost">Logout</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="panel">
+        <div class="panel-titlebar">
+          <h2>Access</h2>
+          <p>Login required to generate invites.</p>
+        </div>
+        <form id="adminLoginForm" class="stack spaced">
+          <label>Email <input id="adminEmail" type="email" value="admin@fournisseurs.local" required></label>
+          <label>Password <input id="adminPassword" type="password" required></label>
+          <div class="form-actions">
+            <button type="submit">Login</button>
+          </div>
+        </form>
+        <div id="loginError" class="toast error" hidden></div>
+
+        <div class="spaced">
+          <div class="panel-titlebar">
+            <h2>Invite links</h2>
+            <p>Send a one-time link to the fournisseur.</p>
+          </div>
+          <form id="inviteForm" class="stack spaced">
+            <label>Fournisseur email <input id="inviteEmail" type="email" placeholder="supplier@example.com" required></label>
+            <div class="form-actions">
+              <button type="submit">Generate invite</button>
+            </div>
+          </form>
+          <div id="inviteMessage" class="toast success" hidden></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-titlebar">
+          <h2>Fournisseurs</h2>
+          <p>Click a cell to edit, then Save.</p>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Category</th>
+              <th>City</th>
+              <th>Phone</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminRows"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script src="js/core/api.js"></script>
+  <script src="js/core/session.js"></script>
+  <script src="js/pages/admin.js"></script>
+</body>
+</html>
